@@ -1,0 +1,6 @@
+# Built here. The APK carries your place and your apps inside: do not share it.
+/out/
+# Yours: how your television was, which apps you use and where you live.
+/state/
+/config/*
+!/config/*.example.txt

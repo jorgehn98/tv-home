@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# A television of files, for test/run.sh. $TV holds: packages (name on|off), settings/, appops/, home, and `fail`, a
+# pattern of the commands that go wrong.
+set -euo pipefail
+if [ "$1" = connect ]; then exit 0; fi
+[ "$1" = -s ] && shift 2
+case "$1" in
+get-state) echo device; exit ;;
+install) grep -q '^si.jorgex.home ' "$TV/packages" || echo 'si.jorgex.home on' >>"$TV/packages"; exit ;;
+uninstall) echo "$*" >>"$TV/log"; sed -i.bak "/^$2 /d" "$TV/packages"; exit ;;
+shell) shift ;;
+esac
+line="$*"
+echo "$line" >>"$TV/log"
+if [ -s "$TV/fail" ] && grep -qE -f "$TV/fail" <<<"$line"; then echo "Error" >&2; exit 1; fi
+eval "set -- $line" # like the shell of the television, which takes the quotes off
+on() { grep -q "^$1 on$" "$TV/packages"; }
+turn() { grep -q "^$1 " "$TV/packages" || { echo "Unknown package: $1" >&2; exit 255; }; sed -i.bak "s/^$1 .*/$1 $2/" "$TV/packages"; }
+case "$1 $2" in
+"getprop ro.serialno") echo TEST ;;
+"pm list") if [[ " $* " == *" -d "* ]]; then grep ' off$' "$TV/packages" || true; else cat "$TV/packages"; fi | sed 's/ .*//; s/^/package:/' ;;
+"pm disable-user") turn "$5" off ;;
+"pm enable") turn "$5" on ;;
+"settings get") cat "$TV/settings/$3.$4" 2>/dev/null || echo null ;;
+"settings put") echo "$5" >"$TV/settings/$3.$4" ;;
+"settings delete") rm -f "$TV/settings/$3.$4" ;;
+"cmd appops") if [ "$3" = get ]; then cat "$TV/appops/$4.$5" 2>/dev/null || echo 'No operations.'; else echo "$5: $6" >"$TV/appops/$4.$5"; fi ;;
+"cmd package")
+    if [ "$3" = set-home-activity ]; then echo "$4" >"$TV/home"
+    else # Google's home screen has priority: while it is on, it is the one that answers.
+        echo "priority=0"
+        now="$(cat "$TV/home")"
+        if on com.google.android.tvlauncher; then echo com.google.android.tvlauncher/.MainActivity
+        elif on "${now%%/*}" || [ "${now%%/*}" = android ]; then echo "$now"
+        else echo com.android.tv.settings/.system.FallbackHome; fi
+    fi ;;
+"am start") echo "Status: ok" ;;
+"pidof si.jorgex.home") echo 1 ;;
+*) echo "The false adb does not know: $line" >&2; exit 99 ;;
+esac

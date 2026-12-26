@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Home</string>
+    <string name="clock">Clock</string>
+    <string name="more_apps">More apps</string>
+    <string name="inputs">Inputs</string>
+    <string name="store">Store</string>
+    <string name="settings">Settings</string>
+    <string name="cannot_open">Could not open it</string>
+
+    <string name="weather_credit">Weather data by Open-Meteo.com</string>
+    <string name="sunny">Sunny</string>
+    <string name="clear">Clear</string>
+    <string name="partly_cloudy">Partly cloudy</string>
+    <string name="cloudy">Cloudy</string>
+    <string name="fog">Fog</string>
+    <string name="drizzle">Drizzle</string>
+    <string name="rain">Rain</string>
+    <string name="snow">Snow</string>
+    <string name="showers">Showers</string>
+    <string name="storm">Thunderstorm</string>
+</resources>

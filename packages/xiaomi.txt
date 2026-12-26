@@ -1,0 +1,5 @@
+# Xiaomi's own. On any other brand they are not there, and nothing happens.
+com.mitv.milinkservice                 # controlling the television from a Xiaomi phone
+com.xiaomi.mitv.smartshare             # showing the screen of a phone on the television (Miracast)
+com.xiaomi.mitv.manualhelp             # the user manual
+com.google.android.tv.assistant        # on this television, a service called LedService that goes with the Assistant

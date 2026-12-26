@@ -1,0 +1,3 @@
+# Where to show the weather of: latitude, longitude. Copy this file to place.txt and put yours.
+# Two decimals are enough, about one kilometre. This one is Greenwich.
+51.48, 0.00

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Inicio</string>
+    <string name="clock">Reloj</string>
+    <string name="more_apps">Más aplicaciones</string>
+    <string name="inputs">Entradas</string>
+    <string name="store">Tienda</string>
+    <string name="settings">Ajustes</string>
+    <string name="cannot_open">No se ha podido abrir</string>
+
+    <string name="weather_credit">Datos del tiempo: Open-Meteo.com</string>
+    <string name="sunny">Soleado</string>
+    <string name="clear">Despejado</string>
+    <string name="partly_cloudy">Nubes y claros</string>
+    <string name="cloudy">Nublado</string>
+    <string name="fog">Niebla</string>
+    <string name="drizzle">Llovizna</string>
+    <string name="rain">Lluvia</string>
+    <string name="snow">Nieve</string>
+    <string name="showers">Chubascos</string>
+    <string name="storm">Tormenta</string>
+</resources>

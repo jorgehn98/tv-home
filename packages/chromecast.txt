@@ -1,0 +1,4 @@
+# WARNING: nothing can be sent to the television from the Cast button of a phone or a computer any more.
+# It also takes away from Spotify, if it is installed, the permission to stay open in the background: together, these two
+# let the home screen close it. Music may stop when you leave Spotify.
+com.google.android.apps.mediashell

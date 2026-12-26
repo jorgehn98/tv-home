@@ -1,0 +1,7 @@
+# Part of Android TV. What is lost with each one is on its line.
+com.google.android.tvrecommendations   # the rows of recommendations of Google's home screen
+com.google.android.backdrop            # Google's screen saver. Run `apply.sh <address> clock` to have another one
+com.google.android.katniss             # searching by voice and the Assistant; the microphone button stops working
+com.google.android.feedback            # sending error reports to Google
+com.google.android.tv.bugreportsender  # the same, for whole system reports
+com.android.printspooler               # printing

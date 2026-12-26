@@ -1,0 +1,8 @@
+# The apps of the home screen, one package per line and in this order. Copy this file to apps.txt and put yours.
+# The first four go on the main screen and the others first in "More apps", followed by whatever you install later.
+# To see the ones your television has:  adb -s <address>:5555 shell pm list packages
+com.example.films
+com.example.series
+com.example.music
+com.example.radio
+com.example.photos
